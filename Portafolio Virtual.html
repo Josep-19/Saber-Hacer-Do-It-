@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio MUN — IA y Desigualdad Global</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --surface:#12121a;
+  --surface2:#1c1c28;
+  --border:#252535;
+  --gold:#d4a853;
+  --gold-dim:#a07830;
+  --text:#f0ead8;
+  --muted:#7a7490;
+  --muted2:#9d96b0;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* GRAIN */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.04;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:rgba(10,10,15,0.85);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold);letter-spacing:.05em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);font-size:.8rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(212,168,83,0.06) 0%,transparent 70%)}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:500}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6rem);font-weight:600;line-height:1.1;color:var(--text);margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1.1rem;color:var(--muted2);max-width:520px;margin:0 auto 2.5rem;font-weight:300}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:3rem}
+.badge{font-size:.75rem;padding:.4rem 1rem;border:1px solid var(--border);border-radius:100px;color:var(--muted2);letter-spacing:.05em}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:.8rem 2rem;background:var(--gold);color:#0a0a0f;border-radius:100px;font-size:.85rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s;letter-spacing:.03em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,83,0.3)}
+.btn-outline{padding:.8rem 2rem;border:1px solid var(--border);color:var(--text);border-radius:100px;font-size:.85rem;font-weight:400;text-decoration:none;transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-flags{display:flex;gap:1rem;justify-content:center;margin-top:1rem;font-size:1.5rem;opacity:1}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;font-weight:500}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--text);margin-bottom:1rem;line-height:1.2}
+.section-desc{color:var(--muted2);font-size:1rem;max-width:560px;font-weight:300}
+
+/* DIVIDER */
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:0}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:3rem 0}
+.stat-item{background:var(--surface);padding:1.5rem 1.25rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:600;line-height:1}
+.stat-label{font-size:.75rem;color:var(--muted);margin-top:.35rem;letter-spacing:.03em}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold-dim)}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1rem}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.card-body{font-size:.875rem;color:var(--muted2);line-height:1.7}
+
+/* HIGHLIGHT BOX */
+.highlight{background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:.9rem;color:var(--muted2);line-height:1.7}
+.highlight strong{color:var(--text)}
+
+/* GRID LAYOUTS */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+
+/* QUESTIONS */
+.q-list{display:flex;flex-direction:column;gap:.75rem;margin:1.5rem 0}
+.q-item{display:flex;gap:1rem;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;transition:border-color .2s}
+.q-item:hover{border-color:var(--border)}
+.q-tag{flex-shrink:0;font-size:.65rem;font-weight:600;padding:.25rem .65rem;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.tag-n{background:rgba(55,138,221,.15);color:#85b7eb}
+.tag-a{background:rgba(239,159,39,.15);color:#EF9F27}
+.tag-g{background:rgba(99,153,34,.15);color:#97C459}
+.q-text{font-size:.875rem;color:var(--muted2);line-height:1.6}
+
+/* COUNTRY CARDS */
+.country-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s}
+.country-card:hover{transform:translateY(-6px);border-color:var(--gold-dim)}
+.country-header{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.country-body{padding:1.5rem}
+.country-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.country-desc{font-size:.8rem;color:var(--muted2);line-height:1.6;margin-bottom:1rem}
+.country-data{font-size:.75rem;color:var(--muted);line-height:1.8}
+.country-data strong{color:var(--gold)}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.tag{font-size:.7rem;padding:.2rem .65rem;border-radius:100px;background:var(--surface2);color:var(--muted2);border:1px solid var(--border)}
+
+/* ANALYSIS */
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin:2rem 0}
+.eje-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.eje-label{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.eje-body{font-size:.82rem;color:var(--muted2);line-height:1.7}
+.eje-body strong{color:var(--text)}
+
+/* BAR CHART */
+.bar-chart{margin:1.5rem 0}
+.bar-row{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem}
+.bar-name{font-size:.8rem;color:var(--muted2);width:80px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;height:22px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:.6rem;font-size:.7rem;font-weight:600;color:#0a0a0f;white-space:nowrap;transition:width 1.5s cubic-bezier(.22,1,.36,1)}
+.bar-val{font-size:.75rem;color:var(--muted);width:90px}
+
+/* RESOLUTION */
+.res-preamble{font-style:italic;color:var(--muted2);font-size:.9rem;line-height:1.8;margin:1.5rem 0 2rem;padding:1.25rem 1.5rem;background:var(--surface);border-radius:10px;border:1px solid var(--border)}
+.res-clause{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:.85rem;transition:border-color .2s}
+.res-clause:hover{border-color:var(--gold-dim)}
+.res-clause-num{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.res-clause-body{font-size:.875rem;color:var(--muted2);line-height:1.7}
+
+/* CONCLUSIONS */
+.con-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;margin:2rem 0}
+.con-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;border-top:3px solid}
+.con-title{font-size:.9rem;font-weight:500;color:var(--text);margin-bottom:.6rem}
+.con-body{font-size:.8rem;color:var(--muted2);line-height:1.6}
+
+/* SOURCES */
+.source-grid{display:flex;flex-direction:column;gap:.6rem;margin:1.5rem 0}
+.source-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.1rem;display:flex;align-items:flex-start;gap:.85rem;font-size:.82rem;color:var(--muted2);line-height:1.5}
+.source-item strong{color:var(--text)}
+.source-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.4rem}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.75rem;color:var(--muted);letter-spacing:.05em}
+
+/* FADE IN ANIMATION */
+.fade{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease}
+.fade.visible{opacity:1;transform:none}
+
+/* SECTION ACCENT LINE */
+.sec-line{width:40px;height:2px;background:var(--gold);margin-bottom:2rem}
+
+/* NUMERO SECTION */
+.num-section{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+@media(max-width:700px){.num-section{grid-template-columns:1fr}.nav-links{gap:1rem}}
+
+/* PROBLEM STATEMENT */
+.problem-box{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;margin:2rem 0;text-align:center}
+.problem-q{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:var(--text);line-height:1.4;max-width:720px;margin:0 auto}
+
+/* META GENERAL */
+.meta-general{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:16px;padding:2rem;margin:2rem 0}
+.meta-general p{font-size:.95rem;color:var(--muted2);line-height:1.8}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo"></span>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#metas">Metas</a>
+    <a href="#problema">Problema</a>
+    <a href="#paises">Países</a>
+    <a href="#analisis">Análisis</a>
+    <a href="#conclusiones">Conclusiones</a>
+    <a href="#resolucion">Resolución</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div>
+    <p class="hero-eyebrow">Modelo de Naciones Unidas · Razonamiento Cuantitativo</p>
+    <h1>La IA y la <em>Nueva<br>Desigualdad</em> Global</h1>
+    <p class="hero-sub">¿Quién gana y quién pierde en la era de la automatización? Un análisis cuantitativo desde cuatro grandes potencias mundiales.</p>
+    <div class="hero-badges">
+      <span class="badge">🌐 Alcance Global</span>
+      <span class="badge">👥 4 Delegados</span>
+      <span class="badge">📊 Razonamiento Cuantitativo</span>
+      <span class="badge">⚙️ Eje Numérico · Aleatorio · Geométrico</span>
+    </div>
+    <div class="hero-cta">
+    </div>
+    <div class="hero-flags">Forero Torres Josep Alejandro · Hernandez Ulloa Yisell Patricia</div>
+    <div class="hero-flags">Martínez González Ximena · Miranda García Carlos Julián</div>
+  </div>
+</section>
+
+
+<!-- STATS -->
+<section style="padding:3rem 2rem;background:var(--surface)">
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Empleos globales expuestos a IA — FMI 2024</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">92M</div>
+        <div class="stat-label">Puestos destruidos para 2030 — WEF 2025</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">170M</div>
+        <div class="stat-label">Nuevos empleos proyectados — WEF 2025</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">88%</div>
+        <div class="stat-label">Empresas usando IA en 2025 — PwC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">118</div>
+        <div class="stat-label">Países del Sur Global fuera del debate de gobernanza</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- METAS -->
+<section id="metas">
+  <div class="container fade">
+    <p class="section-label">Sección 01</p>
+    <h2 class="section-title">Metas del Proyecto</h2>
+    <!-- <p class="section-desc">Propósitos que guían el trabajo del grupo desde el razonamiento cuantitativo hacia la acción diplomática.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <div class="meta-general">
+      <p class="section-label" style="margin-bottom:.5rem">Meta General</p>
+      <p>Analizar cuantitativamente el impacto de la inteligencia artificial en el mercado laboral mundial, identificando las desigualdades entre países desarrollados y en desarrollo, entre sectores económicos y entre géneros, mediante indicadores estadísticos, modelos de tendencia y análisis probabilístico, con el propósito de formular propuestas diplomáticas fundamentadas en evidencia que promuevan una transición tecnológica justa para el 2030.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(55,138,221,.15);color:#85b7eb">📐</div>
+        <div class="card-title">Meta 1 — Eje Numérico</div>
+        <div class="card-body">Calcular y comparar los indicadores cuantitativos del impacto de la IA en el empleo de Estados Unidos, China, India y Rusia, utilizando porcentajes, proporciones y variaciones absolutas para caracterizar la brecha tecnológica entre economías.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(239,159,39,.15);color:#EF9F27">🎲</div>
+        <div class="card-title">Meta 2 — Eje Aleatorio</div>
+        <div class="card-body">Construir modelos probabilísticos y estadísticos que permitan estimar el riesgo de desplazamiento laboral por automatización en distintos sectores y países, diferenciando por género y nivel de ingresos.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(99,153,34,.15);color:#97C459">📈</div>
+        <div class="card-title">Meta 3 — Eje Geométrico</div>
+        <div class="card-body">Representar gráficamente las tendencias de crecimiento del mercado de IA, la distribución de empleos en riesgo y las proyecciones al 2030, usando funciones, curvas y diagramas comparativos entre los cuatro países delegados.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(212,168,83,.15);color:#d4a853">🏛️</div>
+        <div class="card-title">Meta 4 — Eje Diplomático</div>
+        <div class="card-body">Formular una resolución del MUN con cláusulas operativas basadas en los datos analizados, que proponga mecanismos de gobernanza global para una transición laboral justa, equitativa e inclusiva entre todas las naciones.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEMA -->
+<section id="problema" style="background:var(--surface)">
+  <div class="container fade">
+    <p class="section-label">Sección 02</p>
+    <h2 class="section-title">Planteamiento del Problema</h2>
+    <!-- <p class="section-desc">Una situación global que demanda análisis matemático y respuesta diplomática urgente.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <div class="highlight">
+      <strong>Contexto:</strong> La inteligencia artificial está transformando la economía mundial a una velocidad sin precedentes. En 2025, el mercado global de IA supera los 300 mil millones de dólares y se proyecta que llegará a los 5 billones para 2034. Sin embargo, solo 100 empresas, principalmente de EE.UU. y China concentran el 40% del gasto mundial en infraestructura de IA. Esta concentración reproduce y profundiza desigualdades existentes: 118 países del Sur Global están completamente ausentes del debate sobre gobernanza de la IA.
+    </div>
+
+    <div class="problem-box">
+      <p style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500">Pregunta problema central</p>
+      <p class="problem-q">¿Cómo está transformando la inteligencia artificial el mercado laboral mundial y qué variables cuantitativas permiten medir la brecha de desigualdad que genera entre países desarrollados y en desarrollo, entre hombres y mujeres, y entre sectores económicos, con el fin de proponer políticas globales de transición justa al 2030?</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:2rem">
+      <div class="card" style="border-top:2px solid #85b7eb">
+        <div class="card-title" style="color:#85b7eb;font-size:1rem">Variable 1</div>
+        <div class="card-body">Porcentaje de empleos expuestos a automatización por país y sector económico (FMI 2024)</div>
+      </div>
+      <div class="card" style="border-top:2px solid #EF9F27">
+        <div class="card-title" style="color:#EF9F27;font-size:1rem">Variable 2</div>
+        <div class="card-body">Brecha salarial entre trabajadores con y sin competencias en IA a nivel global y por región</div>
+      </div>
+      <div class="card" style="border-top:2px solid #97C459">
+        <div class="card-title" style="color:#97C459;font-size:1rem">Variable 3</div>
+        <div class="card-body">Tasa de crecimiento del mercado de IA por país y proyección al 2030 mediante modelos matemáticos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PREGUNTAS -->
+<section id="preguntas">
+  <div class="container fade">
+    <p class="section-label">Sección 03</p>
+    <h2 class="section-title">Preguntas Orientadoras</h2>
+    <!-- <p class="section-desc">Organizadas por los tres ejes del pensamiento matemático para guiar la investigación.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <ul class="q-list">
+      <li class="q-item"><span class="q-tag tag-n">Numérico</span><span class="q-text">Si el 40% de empleos globales está expuesto a la IA pero ese porcentaje sube al 60% en países de altos ingresos, ¿cuántos puestos representa cada cifra en términos absolutos y cuál es la diferencia entre economías avanzadas y emergentes?</span></li>
+      <li class="q-item"><span class="q-tag tag-n">Numérico</span><span class="q-text">¿Cuál es la diferencia absoluta y relativa entre el mercado de IA de EE.UU. ($74.000 M) y el de India ($18.000 M)? ¿Qué proporción representa la inversión de cada país respecto al total global de $300.000 M?</span></li>
+      <li class="q-item"><span class="q-tag tag-n">Numérico</span><span class="q-text">Si los trabajadores con habilidades en IA ganan un 56% más, ¿cuánto representa esa brecha salarial en términos anuales para un trabajador promedio en cada uno de los cuatro países representados?</span></li>
+      <li class="q-item"><span class="q-tag tag-a">Aleatorio</span><span class="q-text">¿Qué probabilidad tiene un trabajador del sector servicios en India de ser desplazado por automatización comparado con uno del mismo sector en EE.UU., según los modelos actuales del FMI?</span></li>
+      <li class="q-item"><span class="q-tag tag-a">Aleatorio</span><span class="q-text">Si el 4,7% de empleos femeninos enfrenta alto riesgo de automatización frente al 2,4% masculino, ¿cómo se modela estadísticamente esa desigualdad de género y qué razón de probabilidad representa?</span></li>
+      <li class="q-item"><span class="q-tag tag-a">Aleatorio</span><span class="q-text">Con base en las tasas de crecimiento actuales del mercado de IA, ¿cuál es la probabilidad de que India supere a China en adopción antes de 2035? ¿Qué variables modifican esa probabilidad?</span></li>
+      <li class="q-item"><span class="q-tag tag-g">Geométrico</span><span class="q-text">Si la adopción empresarial de IA pasó del 55% en 2022 al 88% en 2025, ¿qué tipo de función matemática modela ese crecimiento? ¿Hacia dónde proyecta la curva para 2030?</span></li>
+      <li class="q-item"><span class="q-tag tag-g">Geométrico</span><span class="q-text">¿Cómo se representa gráficamente la distribución del mercado global de IA entre EE.UU., China, India y Rusia? ¿Qué figura ilustra mejor la concentración vs. distribución del poder tecnológico?</span></li>
+      <li class="q-item"><span class="q-tag tag-g">Geométrico</span><span class="q-text">Al graficar la relación entre inversión en IA y riesgo de desempleo por país, ¿qué tendencia describe la nube de puntos? ¿Es lineal, exponencial o irregular? ¿Qué conclusión diplomática se deriva?</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAÍSES -->
+<section id="paises" style="background:var(--surface)">
+  <div class="container fade">
+    <p class="section-label">Sección 04</p>
+    <h2 class="section-title">Países Delegados</h2>
+    <!-- <p class="section-desc">Perfil cuantitativo y postura diplomática de cada delegación ante el debate sobre IA y empleo.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <div class="grid-2">
+
+      <div class="country-card">
+        <div class="country-header" style="background:linear-gradient(135deg,#0d2a4a,#1a4a7a)">🇺🇸</div>
+        <div class="country-body">
+          <div class="country-name">Estados Unidos</div>
+          <div class="country-desc">Líder indiscutible del mercado de IA. Estrategia basada en inversión privada masiva e innovación sin regulación estatal centralizada.</div>
+          <div class="country-data">
+            Mercado IA 2025: <strong>$74.000 M</strong><br>
+            Empleos expuestos: <strong>60%</strong><br>
+            Oferta laboral IA: <strong>+68%</strong> (2023–2025)<br>
+            Brecha salarial IA: <strong>+56%</strong> vs no-IA<br>
+            Mujeres en alto riesgo: <strong>79%</strong> vs 58% hombres
+          </div>
+          <div class="tags">
+            <span class="tag">Economía avanzada</span>
+            <span class="tag">Liderazgo tecnológico</span>
+            <span class="tag">Alta exposición</span>
+          </div>
+          <div class="highlight" style="margin-top:1rem;font-size:.78rem">
+            <strong>Postura MUN:</strong> Defiende la autorregulación y el libre mercado de IA. Prioriza la competitividad frente a China y se opone a marcos regulatorios vinculantes que limiten la innovación privada.
+          </div>
+        </div>
+      </div>
+
+      <div class="country-card">
+        <div class="country-header" style="background:linear-gradient(135deg,#3a0a0a,#6a1a1a)">🇷🇺</div>
+        <div class="country-body">
+          <div class="country-name">Rusia</div>
+          <div class="country-desc">Contexto de aislamiento tecnológico tras sanciones internacionales. Énfasis en soberanía digital y desarrollo de IA militar-estratégica.</div>
+          <div class="country-data">
+            Mercado IA estimado: <strong>~$7.500 M</strong><br>
+            Automatización industrial: creciente<br>
+            Acceso a chips avanzados: <strong>restringido</strong><br>
+            Enfoque: IA militar y energía<br>
+            Inversión en talento local: <strong>alta prioridad</strong>
+          </div>
+          <div class="tags">
+            <span class="tag">Contexto especial</span>
+            <span class="tag">Soberanía digital</span>
+            <span class="tag">IA estratégica</span>
+          </div>
+          <div class="highlight" style="margin-top:1rem;font-size:.78rem">
+            <strong>Postura MUN:</strong> Rechaza los marcos regulatorios de origen occidental. Promueve acuerdos multilaterales soberanos y alerta sobre el uso de IA en contextos de conflicto armado.
+          </div>
+        </div>
+      </div>
+
+      <div class="country-card">
+        <div class="country-header" style="background:linear-gradient(135deg,#2a1a00,#5a3a00)">🇨🇳</div>
+        <div class="country-body">
+          <div class="country-name">China</div>
+          <div class="country-desc">Segunda potencia en IA. Estrategia estatal centralizada con enfoque en manufactura inteligente, robótica industrial y autonomía en semiconductores.</div>
+          <div class="country-data">
+            Mercado IA 2026: <strong>$37.160 M</strong><br>
+            Estrategia: <strong>AI+ 2025</strong> e industria 4.0<br>
+            Robots industriales: mayor densidad mundial<br>
+            Desarrollo chips nacionales: <strong>prioritario</strong><br>
+            Automatización manufactura: <strong>masiva</strong>
+          </div>
+          <div class="tags">
+            <span class="tag">Economía emergente</span>
+            <span class="tag">Manufactura</span>
+            <span class="tag">Estado rector</span>
+          </div>
+          <div class="highlight" style="margin-top:1rem;font-size:.78rem">
+            <strong>Postura MUN:</strong> El Estado como rector de la IA. Propone estándares internacionales alternativos al modelo occidental y defiende la autonomía tecnológica como derecho soberano de cada nación.
+          </div>
+        </div>
+      </div>
+
+      <div class="country-card">
+        <div class="country-header" style="background:linear-gradient(135deg,#0f2a0f,#1a4a1a)">🇮🇳</div>
+        <div class="country-body">
+          <div class="country-name">India</div>
+          <div class="country-desc">Hub global de servicios IT con alta vulnerabilidad a la automatización. Voz del Sur Global en los debates de gobernanza tecnológica internacional.</div>
+          <div class="country-data">
+            Mercado IA 2026: <strong>$18.080 M</strong><br>
+            CAGR empleos IA: <strong>+33,6%</strong> (2021–2024)<br>
+            Brecha digital rural: <strong>crítica</strong><br>
+            Fuerza laboral IT en riesgo: <strong>alta</strong><br>
+            Sector informal expuesto: <strong>muy alto</strong>
+          </div>
+          <div class="tags">
+            <span class="tag">En desarrollo</span>
+            <span class="tag">Sur Global</span>
+            <span class="tag">Servicios IT</span>
+          </div>
+          <div class="highlight" style="margin-top:1rem;font-size:.78rem">
+            <strong>Postura MUN:</strong> Exige inclusión plena en los debates de gobernanza de IA. Defiende programas masivos de reskilling y transferencia tecnológica hacia países en desarrollo.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2.5rem">
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:1.25rem;letter-spacing:.05em">MERCADO DE IA POR PAÍS — comparación 2025/2026 (miles de millones USD)</p>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-name">EE.UU.</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#378ADD">$74.000 M</div></div>
+          <span class="bar-val">100%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">China</span>
+          <div class="bar-track"><div class="bar-fill" style="width:63%;background:#EF9F27">$47.000 M</div></div>
+          <span class="bar-val">63% vs EE.UU.</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">India</span>
+          <div class="bar-track"><div class="bar-fill" style="width:24%;background:#97C459">$18.080 M</div></div>
+          <span class="bar-val">24% vs EE.UU.</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Rusia</span>
+          <div class="bar-track"><div class="bar-fill" style="width:10%;background:#E24B4A">~$7.500 M</div></div>
+          <span class="bar-val">10% vs EE.UU.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ANÁLISIS -->
+<section id="analisis">
+  <div class="container fade">
+    <p class="section-label">Sección 05</p>
+    <h2 class="section-title">Análisis Cuantitativo</h2>
+    <!-- <p class="section-desc">Aplicación de los tres ejes del pensamiento matemático a los datos globales de IA y empleo.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <div class="analysis-grid">
+      <div class="eje-card" style="border-top:3px solid #85b7eb">
+        <div class="eje-label" style="color:#85b7eb">📐 Eje Numérico</div>
+        <div class="eje-body">
+          <strong>Empleos en riesgo:</strong> Población activa global ≈ 3.400 millones. Si el 40% está expuesto: <em>1.360 millones</em> de trabajadores. En economías avanzadas (60%): aprox. <em>600 millones</em> sobre ~1.000 M activos.<br><br>
+          <strong>Brecha salarial IA:</strong> Salario medio global ~$12.000 USD/año. Con +56%: trabajadores IA ganan ~$18.720 USD. Diferencia neta: <em>$6.720 USD/año</em> por persona.<br><br>
+          <strong>Saldo empleo 2030:</strong> 170M creados − 92M destruidos = <em>+78 millones neto</em>, pero concentrados en economías digitalizadas.
+        </div>
+      </div>
+      <div class="eje-card" style="border-top:3px solid #EF9F27">
+        <div class="eje-label" style="color:#EF9F27">🎲 Eje Aleatorio</div>
+        <div class="eje-body">
+          <strong>Probabilidad de desplazamiento:</strong><br>
+          P(economía avanzada) ≈ 0,60<br>
+          P(economía emergente) ≈ 0,40<br>
+          P(país de bajos ingresos) ≈ 0,26<br><br>
+          <strong>Razón de género:</strong> Mujeres 4,7% — Hombres 2,4%. Razón: 4,7 ÷ 2,4 = <em>1,96× mayor riesgo</em> para mujeres. En EE.UU.: 79% mujeres en empleos de alto riesgo vs 58% hombres.<br><br>
+          <strong>Percepción ejecutiva:</strong> 54% de 10.000 directivos prevé reemplazo masivo; solo 24% confía en creación neta de empleo.
+        </div>
+      </div>
+      <div class="eje-card" style="border-top:3px solid #97C459">
+        <div class="eje-label" style="color:#97C459">📈 Eje Geométrico</div>
+        <div class="eje-body">
+          <strong>Modelo de adopción empresarial:</strong> 2022: 55% → 2025: 88%. Incremento: +33 pp en 3 años. Tasa media: +11 pp/año. Proyección 2027: saturación ~100%.<br><br>
+          <strong>Modelo de chips IA:</strong> Crecimiento anual: 30%. Función exponencial: M(t) = M₀ · (1,30)ᵗ. Duplica cada ≈ 2,6 años.<br><br>
+          <strong>Mercado global:</strong> Crecimiento CAGR 40,5% proyectado 2026–2034. De $248.000 M (2025) a $5.029.000 M (2034). Curva exponencial acelerada.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;border-left:3px solid var(--gold)">
+      <div class="card-title">⚠️ Hallazgo crítico — Concentración del poder tecnológico</div>
+      <div class="card-body">Solo 100 empresas, principalmente de EE.UU. y China, concentran el 40% del gasto mundial en investigación y desarrollo de IA (UNCTAD, 2025). Esto significa que el poder de definir el futuro del trabajo global está en manos de menos del 0,001% de las organizaciones del planeta, un indicador cuantitativo de concentración sin precedentes históricos. Además, la demanda de perfiles con competencias en IA creció un 70% entre 2024 y 2025, mientras la oferta total de empleo se redujo un 11,3% (PwC, 2025), lo que profundiza la polarización entre quienes dominan la tecnología y quienes quedan desplazados por ella.</div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:1.25rem;letter-spacing:.05em">EMPLEOS CREADOS VS. DESTRUIDOS — proyección al 2030 (millones)</p>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-name">Nuevos empleos</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#1D9E75">170 millones</div></div>
+          <span class="bar-val">+170M</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Empleos perdidos</span>
+          <div class="bar-track"><div class="bar-fill" style="width:54%;background:#E24B4A">92 millones</div></div>
+          <span class="bar-val">−92M</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Saldo neto</span>
+          <div class="bar-track"><div class="bar-fill" style="width:46%;background:#378ADD">78 millones</div></div>
+          <span class="bar-val">+78M</span>
+        </div>
+      </div>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:.75rem">* El saldo positivo oculta una distribución desigual: los nuevos puestos requieren habilidades digitales que los países en desarrollo aún no tienen capacidad de formar a escala.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones" style="background:var(--surface)">
+  <div class="container fade">
+    <p class="section-label">Sección 06</p>
+    <h2 class="section-title">Conclusiones</h2>
+    <!-- <p class="section-desc">Síntesis del análisis cuantitativo y sus implicaciones para la diplomacia internacional.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <div class="con-grid">
+      <div class="con-card" style="border-color:#85b7eb">
+        <div class="con-title">Concentración tecnológica</div>
+        <div class="con-body">La IA reproduce y profundiza desigualdades. EE.UU. y China controlan ~82% del mercado global, dejando a India, Rusia y el resto del mundo en posición subordinada dentro de la economía digital del siglo XXI.</div>
+      </div>
+      <div class="con-card" style="border-color:#E24B4A">
+        <div class="con-title">Desigualdad de género</div>
+        <div class="con-body">Las mujeres enfrentan casi el doble de riesgo de desplazamiento laboral por automatización. Sin políticas específicas con perspectiva de género, la IA ampliará la brecha económica histórica entre hombres y mujeres.</div>
+      </div>
+      <div class="con-card" style="border-color:#97C459">
+        <div class="con-title">Oportunidad desigual</div>
+        <div class="con-body">El saldo neto de +78 millones de empleos es positivo globalmente, pero los nuevos puestos se concentran en economías con alta digitalización, mientras las pérdidas golpean desproporcionadamente a países en desarrollo.</div>
+      </div>
+      <div class="con-card" style="border-color:#EF9F27">
+        <div class="con-title">Vacío de gobernanza</div>
+        <div class="con-body">118 países están fuera de los debates sobre gobernanza de IA. La ausencia de marcos regulatorios globales vinculantes permite que las decisiones sobre el futuro del trabajo mundial las tomen unilateralmente un puñado de corporaciones.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-title">Conclusión integradora</div>
+      <div class="card-body">El análisis cuantitativo demuestra que la inteligencia artificial no es inherentemente buena ni mala para el empleo global: su impacto depende enteramente de las decisiones políticas que los países tomen hoy. Los datos del FMI, la OIT y la UNCTAD convergen en un diagnóstico claro: sin cooperación internacional, el riesgo es que la IA se convierta en el mecanismo más eficiente de concentración de riqueza en la historia económica moderna. La ventana para actuar es 2025–2030.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESOLUCIÓN -->
+<section id="resolucion">
+  <div class="container fade">
+    <p class="section-label">Sección 07 — Resolución MUN</p>
+    <h2 class="section-title">Resolución Final</h2>
+    <!-- <p class="section-desc">Segunda Comisión (Asuntos Económicos y Financieros) · Patrocinada por India, apoyada por EE.UU., China y Rusia.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <div class="res-preamble">
+      <em>La Asamblea General de las Naciones Unidas,<br>
+      Recordando</em> las resoluciones sobre desarrollo sostenible y el ODS 8 (trabajo decente y crecimiento económico),<br>
+      <em>Reconociendo</em> que el 40% de los empleos globales tiene exposición significativa a la IA (FMI, 2024) y que en economías avanzadas ese porcentaje asciende al 60%,<br>
+      <em>Alarmada</em> porque 118 países del Sur Global están ausentes de los debates sobre gobernanza de IA (UNCTAD, 2025),<br>
+      <em>Consciente</em> de que las mujeres enfrentan 1,96 veces más riesgo de desplazamiento laboral por automatización que los hombres,<br>
+      <em>Reafirmando</em> el derecho de todos los países a participar en los beneficios de la revolución tecnológica…
+    </div>
+
+    <div class="res-clause">
+      <div class="res-clause-num">Cláusula 1 — Fondo Global de Transición Laboral IA</div>
+      <div class="res-clause-body">Establece un fondo internacional de reconversión laboral dotado con al menos el 2% del gasto global en IA (equivalente a 2.720 millones USD en 2024), administrado por la OIT, destinado prioritariamente a programas de reskilling en países con menos del 50% de adopción digital, con énfasis en mujeres y jóvenes rurales en economías emergentes.</div>
+    </div>
+
+    <div class="res-clause">
+      <div class="res-clause-num">Cláusula 2 — Marco de Gobernanza Multilateral</div>
+      <div class="res-clause-body">Insta a la creación de un Consejo Internacional de IA bajo supervisión de la ONU, con representación vinculante de los 118 países actualmente excluidos del debate, estableciendo estándares mínimos de transparencia algorítmica y auditoría de impacto laboral obligatorios para empresas con ingresos de IA superiores a 1.000 millones USD anuales.</div>
+    </div>
+
+    <div class="res-clause">
+      <div class="res-clause-num">Cláusula 3 — Transferencia Tecnológica Sur-Sur</div>
+      <div class="res-clause-body">Solicita a las potencias tecnológicas (EE.UU., China) destinar el 5% de sus exportaciones de tecnología de IA a programas de transferencia tecnológica hacia economías emergentes, con metas cuantificables: capacitar 50 millones de trabajadores en competencias digitales básicas antes de 2030.</div>
+    </div>
+
+    <div class="res-clause">
+      <div class="res-clause-num">Cláusula 4 — Paridad de Género en IA</div>
+      <div class="res-clause-body">Exige que todos los programas nacionales de adopción de IA incluyan evaluaciones de impacto de género con indicadores cuantitativos, y que los fondos de reconversión laboral destinen al menos el 60% a trabajadoras en sectores de alto riesgo de automatización: servicios administrativos, manufactura textil y atención al cliente.</div>
+    </div>
+
+    <div class="res-clause">
+      <div class="res-clause-num">Cláusula 5 — Índice Global de Equidad en Transición IA (IGETA)</div>
+      <div class="res-clause-body">Establece un índice calculado anualmente con variables: brecha salarial IA/no-IA por país, porcentaje de trabajadores recapacitados, cobertura de mujeres en formación digital y variación del índice Gini asociada a automatización. <strong>Meta 2030:</strong> reducir la brecha de exposición entre economías avanzadas y emergentes del 20 pp actual al 10 pp.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FUENTES -->
+<section style="background:var(--surface)">
+  <div class="container fade">
+    <p class="section-label">Sección 08</p>
+    <h2 class="section-title">Fuentes y Evidencias</h2>
+    <!-- <p class="section-desc">Portafolio de fuentes oficiales utilizadas en el análisis cuantitativo.</p> -->
+    <div class="sec-line" style="margin-top:1.5rem"></div>
+
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;letter-spacing:.04em;text-transform:uppercase">Organizaciones internacionales</p>
+    <div class="source-grid">
+      <div class="source-item"><span class="source-dot"></span><span><strong>FMI (2024)</strong> — "AI Will Transform the Global Economy". Dato: 40% empleos globales expuestos; 60% en economías avanzadas. imf.org</span></div>
+      <div class="source-item"><span class="source-dot"></span><span><strong>UNCTAD (2025)</strong> — "Informe sobre Tecnología e Innovación: IA Inclusiva". Dato: 118 países del Sur Global excluidos del debate. unctad.org</span></div>
+      <div class="source-item"><span class="source-dot"></span><span><strong>OIT / ILO (2024)</strong> — Impacto IA en mercado laboral ALC. Dato: riesgo pérdida empleos varía 10–65% según el país. ilo.org</span></div>
+      <div class="source-item"><span class="source-dot"></span><span><strong>PNUD (2025)</strong> — "La próxima frontera". Dato: IA puede revertir décadas de convergencia económica entre países ricos y pobres. undp.org</span></div>
+    </div>
+
+    <p style="font-size:.8rem;color:var(--muted);margin:.1.5rem 0 1rem;letter-spacing:.04em;text-transform:uppercase;margin-top:2rem">Informes de investigación</p>
+    <div class="source-grid">
+      <div class="source-item"><span class="source-dot"></span><span><strong>PwC — Barómetro Global IA Laboral (2025)</strong>. Análisis de 1.000 millones de ofertas laborales. Datos: +56% salario; 88% adopción empresarial. pwc.com</span></div>
+      <div class="source-item"><span class="source-dot"></span><span><strong>Foro Económico Mundial — Future of Jobs Report (2025)</strong>. Datos: 170M empleos creados vs 92M destruidos; 41% empleadores planean reducir plantilla. weforum.org</span></div>
+      <div class="source-item"><span class="source-dot"></span><span><strong>Fortune Business Insights (2026)</strong>. Datos: China $37.160 M; India $18.080 M en mercado IA para 2026. fortunebusinessinsights.com</span></div>
+      <div class="source-item"><span class="source-dot"></span><span><strong>Santander Insights / WEF (2026)</strong>. Datos: demanda perfiles IA +70% entre 2024–2025; adopción empresarial 55%→88%. santander.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- <footer>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.5rem">MUN · IA y Desigualdad Global</p>
+  <p>© 2025 — Modelo de Naciones Unidas · Segunda Comisión · Análisis de Razonamiento Cuantitativo</p>
+  <p style="margin-top:.5rem;opacity:.5">EE.UU. · Rusia · China · India</p>
+</footer> -->
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
